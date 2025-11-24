@@ -1,12 +1,18 @@
-const express = require('express');
+import express from "express";
+import {
+  getUsers,
+  getUserById,
+  createUser,
+  updateUser,
+  deleteUser
+} from "../controllers/user.controller.js"; // sesuaikan nama file controller
+
 const router = express.Router();
-const userController = require('../controllers/user.controller');
 
-// standar REST API (sesuai SS)
-router.get('/', userController.getAllUsers);       // get all
-router.get('/:id', userController.getUserById);    // get by id
-router.post('/', userController.createUser);       // create
-router.put('/:id', userController.updateUser);     // update by id
-router.delete('/:id', userController.deleteUser);  // delete
+router.get("/", getUsers);
+router.get("/:id", getUserById);
+router.post("/", createUser);
+router.put("/:id", updateUser);
+router.delete("/:id", deleteUser);
 
-module.exports = router;
+export default router;

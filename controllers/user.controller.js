@@ -1,7 +1,7 @@
-const User = require('../models/user.model');
+import User from "../models/user.model.js";
 
 // GET /api/users
-exports.getAllUsers = (req, res) => {
+export const getUsers = (req, res) => {
   User.getAll((err, results) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json(results);
@@ -9,18 +9,18 @@ exports.getAllUsers = (req, res) => {
 };
 
 // GET /api/users/:id
-exports.getUserById = (req, res) => {
+export const getUserById = (req, res) => {
   User.getById(req.params.id, (err, user) => {
     if (err) return res.status(500).json({ error: err.message });
-    if (!user) return res.status(404).json({ message: 'User tidak ditemukan' });
+    if (!user) return res.status(404).json({ message: "User tidak ditemukan" });
     res.json(user);
   });
 };
 
 // POST /api/users
-exports.createUser = (req, res) => {
+export const createUser = (req, res) => {
   if (!req.body?.name || !req.body?.email) {
-    return res.status(400).json({ message: 'name & email wajib diisi' });
+    return res.status(400).json({ message: "name & email wajib diisi" });
   }
   User.create(req.body, (err, created) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -29,19 +29,19 @@ exports.createUser = (req, res) => {
 };
 
 // PUT /api/users/:id
-exports.updateUser = (req, res) => {
+export const updateUser = (req, res) => {
   User.update(req.params.id, req.body, (err, ok) => {
     if (err) return res.status(500).json({ error: err.message });
-    if (!ok) return res.status(404).json({ message: 'User tidak ditemukan' });
-    res.json({ message: 'User berhasil diperbarui' });
+    if (!ok) return res.status(404).json({ message: "User tidak ditemukan" });
+    res.json({ message: "User berhasil diperbarui" });
   });
 };
 
 // DELETE /api/users/:id
-exports.deleteUser = (req, res) => {
+export const deleteUser = (req, res) => {
   User.delete(req.params.id, (err, ok) => {
     if (err) return res.status(500).json({ error: err.message });
-    if (!ok) return res.status(404).json({ message: 'User tidak ditemukan' });
-    res.json({ message: 'User berhasil dihapus' });
+    if (!ok) return res.status(404).json({ message: "User tidak ditemukan" });
+    res.json({ message: "User berhasil dihapus" });
   });
 };

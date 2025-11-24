@@ -1,50 +1,40 @@
-const db = require('./db.config');
+import db from "../models/db.config.js"; // sesuaikan path
 
 class User {
-  static getAll(callback) {
-    db.query('SELECT * FROM users', (err, results) => {
-      if (err) return callback(err, null);
-      callback(null, results);
+  static getAll(result) {
+    db.query("SELECT * FROM users", (err, res) => {
+      if (err) result(err, null);
+      else result(null, res);
     });
   }
 
-  static getById(id, callback) {
-    db.query('SELECT * FROM users WHERE id = ?', [id], (err, results) => {
-      if (err) return callback(err, null);
-      callback(null, results[0] || null);
+  static getById(id, result) {
+    db.query("SELECT * FROM users WHERE id = ?", [id], (err, res) => {
+      if (err) result(err, null);
+      else result(null, res[0]);
     });
   }
 
-  static create(data, callback) {
-    const { name, email, password } = data;
-    db.query(
-      'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
-      [name, email, password || null],
-      (err, result) => {
-        if (err) return callback(err, null);
-        callback(null, { id: result.insertId, ...data });
-      }
-    );
+  static create(data, result) {
+    db.query("INSERT INTO users SET ?", data, (err, res) => {
+      if (err) result(err, null);
+      else result(null, { id: res.insertId, ...data });
+    });
   }
 
-  static update(id, data, callback) {
-    const { name, email, password } = data;
-    db.query(
-      'UPDATE users SET name=?, email=?, password=? WHERE id=?',
-      [name, email, password || null, id],
-      (err, result) => {
-        if (err) return callback(err, null);
-        callback(null, result.affectedRows > 0);
-      }
-    );
+  static update(id, data, result) {
+    db.query("UPDATE users SET ? WHERE id = ?", [data, id], (err, res) => {
+      if (err) result(err, null);
+      else result(null, res.affectedRows > 0);
+    });
   }
 
-  static delete(id, callback) {
-    db.query('DELETE FROM users WHERE id=?', [id], (err, result) => {
-      if (err) return callback(err, null);
-      callback(null, result.affectedRows > 0);
+  static delete(id, result) {
+    db.query("DELETE FROM users WHERE id = ?", [id], (err, res) => {
+      if (err) result(err, null);
+      else result(null, res.affectedRows > 0);
     });
   }
 }
 
-module.exports = User;
+export default User;
